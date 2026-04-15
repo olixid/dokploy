@@ -37,9 +37,7 @@ import { AWS_REGIONS, SECRET_PROVIDER_TYPES } from "./constants";
 const addSecretProvider = z
 	.object({
 		name: z.string().min(1, "Name is required"),
-		providerType: z.enum(["vault", "aws-secrets-manager"], {
-			required_error: "Provider type is required",
-		}),
+		providerType: z.enum(["vault", "aws-secrets-manager"]),
 		vaultEndpoint: z.string().optional(),
 		vaultToken: z.string().optional(),
 		vaultRoleId: z.string().optional(),

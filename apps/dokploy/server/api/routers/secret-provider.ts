@@ -160,7 +160,7 @@ export const secretProviderRouter = createTRPCRouter({
 						"POST",
 						canonicalUri,
 						canonicalQuerystring,
-						canonicalHeaders + "\n",
+						`${canonicalHeaders}\n`,
 						signedHeaders,
 						payloadHash,
 					].join("\n");

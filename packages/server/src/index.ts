@@ -42,6 +42,7 @@ export * from "./services/redis";
 export * from "./services/registry";
 export * from "./services/rollbacks";
 export * from "./services/schedule";
+export * from "./services/secret-provider";
 export * from "./services/security";
 export * from "./services/server";
 export * from "./services/settings";

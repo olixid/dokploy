@@ -116,6 +116,12 @@ export const secretProviderRouter = createTRPCRouter({
 					const { awsAccessKeyId, awsSecretAccessKey, awsRegion } =
 						input;
 
+					if (!awsAccessKeyId || !awsSecretAccessKey || !awsRegion) {
+						throw new Error(
+							"AWS Access Key ID, Secret Access Key, and Region are required",
+						);
+					}
+
 					const service = "secretsmanager";
 					const host = `${service}.${awsRegion}.amazonaws.com`;
 					const now = new Date();
@@ -237,9 +243,9 @@ export const secretProviderRouter = createTRPCRouter({
 					};
 
 					const signingKey = await getSignatureKey(
-						awsSecretAccessKey!,
+						awsSecretAccessKey,
 						dateStamp,
-						awsRegion!,
+						awsRegion,
 						service,
 					);
 

@@ -64,7 +64,7 @@ export const removeSecretProviderById = async (
 
 export const updateSecretProviderById = async (
 	secretProviderId: string,
-	secretProviderData: Partial<SecretProvider>,
+	secretProviderData: Partial<SecretProvider> & { organizationId: string },
 ) => {
 	const result = await db
 		.update(secretProviders)
@@ -76,7 +76,7 @@ export const updateSecretProviderById = async (
 				eq(secretProviders.secretProviderId, secretProviderId),
 				eq(
 					secretProviders.organizationId,
-					secretProviderData.organizationId || "",
+					secretProviderData.organizationId,
 				),
 			),
 		)
